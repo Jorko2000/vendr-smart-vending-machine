@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: dxc-smart-vending-machine
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8280}
+  shutdown: graceful
+
+catalog:
+  api-url: ${CATALOG_API_URL:http://localhost:8101}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+info:
+  app:
+    name: DXC Smart Vending Machine
+    description: Full-stack vending machine challenge implementation
+    version: 1.0.0
+
+logging:
+  level:
+    com.dxc.vending: INFO

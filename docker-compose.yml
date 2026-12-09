@@ -1,0 +1,61 @@
+name: dxc-vending-machine
+services:
+  catalog-mock:
+    build:
+      context: ./catalog-mock
+    container_name: dxc-vend-catalog
+    ports:
+      - "8101:8001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/catalog/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: dxc-vend-api
+    environment:
+      SERVER_PORT: 8080
+      CATALOG_API_URL: http://catalog-mock:8001
+    ports:
+      - "8280:8080"
+    depends_on:
+      catalog-mock:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/actuator/health | grep -q 'UP' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 35s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: dxc-vend-react
+    ports:
+      - "5273:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ./admin
+    container_name: dxc-vend-angular
+    ports:
+      - "4300:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    name: dxc-vending-net
