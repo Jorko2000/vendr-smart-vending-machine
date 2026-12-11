@@ -1,0 +1,3 @@
+window.VENDR_CONFIG = {
+  customerAppUrl: "${CUSTOMER_APP_URL}"
+};

@@ -16,6 +16,10 @@ type MachineState = {
 };
 type Health = { status: string; components?: Record<string, { status: string }> };
 
+interface VendrWindow extends Window {
+  VENDR_CONFIG?: { customerAppUrl?: string };
+}
+
 @Component({
   selector: 'ops-root',
   standalone: true,
@@ -23,8 +27,8 @@ type Health = { status: string; components?: Record<string, { status: string }> 
   template: `
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="http://localhost:5273"><span class="brand-icon">V</span><span>VENDR<span class="dot">.</span><small>OPERATIONS INTELLIGENCE</small></span></a>
-        <div class="header-right"><span class="read-only"><i></i> READ-ONLY MONITOR</span><a href="http://localhost:5273">Customer app ↗</a></div>
+        <a class="brand" [href]="customerAppUrl"><span class="brand-icon">V</span><span>VENDR<span class="dot">.</span><small>OPERATIONS INTELLIGENCE</small></span></a>
+        <div class="header-right"><span class="read-only"><i></i> READ-ONLY MONITOR</span><a [href]="customerAppUrl" target="_blank" rel="noopener noreferrer">Customer app ↗</a></div>
       </header>
       <main class="content">
         <div class="page-head"><div><div class="eyebrow">CONTROL ROOM / MACHINE 01</div><h1>Machine overview<span>.</span></h1><p>Live operational telemetry from the Spring Boot vending engine.</p></div><div class="refresh-info"><span class="pulse"></span> AUTO-REFRESH · 5 SEC <small>Updated {{ lastUpdated | date:'HH:mm:ss' }}</small></div></div>
@@ -72,6 +76,7 @@ type Health = { status: string; components?: Record<string, { status: string }> 
   `,
 })
 export class AppComponent implements OnInit, OnDestroy {
+  readonly customerAppUrl = (window as VendrWindow).VENDR_CONFIG?.customerAppUrl ?? 'http://localhost:5273';
   private readonly http = inject(HttpClient);
   private polling?: Subscription;
   machine?: MachineState;

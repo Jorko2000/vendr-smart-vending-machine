@@ -140,7 +140,7 @@ function App() {
         </a>
         <div className="topbar-right">
           <div className={`system-status ${machineStatusClass}`} role="status"><span className="status-dot" /> {machineStatus}</div>
-          <a className="ops-link" href="http://localhost:4300" target="_blank" rel="noreferrer">Ops console <ArrowUpRight size={14} /></a>
+          <a className="ops-link" href={window.VENDR_CONFIG?.adminAppUrl ?? 'http://localhost:4300'} target="_blank" rel="noreferrer">Ops console <ArrowUpRight size={14} /></a>
           <button className="manage-trigger" onClick={openCreate}><Plus size={16} /> Add product</button>
         </div>
       </header>

@@ -1,0 +1,3 @@
+window.VENDR_CONFIG = {
+  adminAppUrl: "${ADMIN_APP_URL}"
+};

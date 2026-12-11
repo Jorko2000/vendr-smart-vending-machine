@@ -35,3 +35,10 @@ export type PurchaseReceipt = {
   purchasedAt: string;
   machine: MachineState;
 };
+
+
+declare global {
+  interface Window {
+    VENDR_CONFIG?: { adminAppUrl?: string };
+  }
+}
