@@ -1,6 +1,7 @@
 """Read-only external catalogue mock used to seed the vending-machine application."""
 
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 app = FastAPI(
@@ -45,3 +46,54 @@ def health() -> dict[str, str]:
 def get_products() -> list[Product]:
     """Return the immutable seed product list; intentionally no POST/PUT/PATCH/DELETE routes."""
     return PRODUCTS
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def root():
+    return """
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1">
+        <title>VENDR - Catalogue API</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #101827;
+                color: white;
+                padding: 50px 20px;
+                line-height: 1.6;
+            }
+            main {
+                max-width: 700px;
+                margin: auto;
+            }
+            h1 { color: #66e0bd; }
+            a {
+                display: block;
+                padding: 16px;
+                margin: 12px 0;
+                background: #1d2b40;
+                border-radius: 10px;
+                color: #66e0bd;
+                text-decoration: none;
+            }
+            a:hover { background: #293d57; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>VENDR Catalogue API</h1>
+            <p>DXC Smart Vending Machine</p>
+            <p>Python FastAPI service is running.</p>
+
+            <a href="/docs">API Documentation</a>
+            <a href="/catalog/health">Service Health</a>
+            <a href="/catalog/products">Product Catalogue</a>
+        </main>
+    </body>
+    </html>
+    """
+
