@@ -16,4 +16,4 @@ COPY runtime-config.js.template /usr/share/nginx/html/runtime-config.js.template
 COPY docker-entrypoint/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh
 EXPOSE 80 10000
-HEALTHCHECK --interval=20s --timeout=3s --retries=3 CMD-SHELL wget -q -O /dev/null "http://127.0.0.1:${PORT}/" || exit 1
+HEALTHCHECK --interval=20s --timeout=3s --retries=3 CMD wget -q -O /dev/null "http://127.0.0.1:${PORT}/" || exit 1
