@@ -96,4 +96,3 @@ def root():
     </body>
     </html>
     """
-
