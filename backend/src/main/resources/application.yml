@@ -5,7 +5,8 @@ spring:
     default-property-inclusion: non_null
 
 server:
-  port: ${SERVER_PORT:8280}
+  # Render injects PORT (default 10000). Local Docker Compose supplies SERVER_PORT.
+  port: ${PORT:${SERVER_PORT:8280}}
   shutdown: graceful
 
 catalog:
