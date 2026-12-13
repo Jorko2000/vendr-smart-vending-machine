@@ -299,14 +299,14 @@ The mock API seeds these products (prices are deliberately all different):
 
 | Product | Category | Price | Initial stock |
 |---|---|---:|---:|
-| Double Espresso | Coffee | €1.20 | 12 |
-| Flat White | Coffee | €2.40 | 8 |
-| Iced Matcha Latte | Tea | €3.10 | 6 |
+| Double Espresso | Coffee | €1.20 | 15 |
+| Flat White | Coffee | €2.40 | 15 |
+| Iced Matcha Latte | Tea | €3.10 | 15 |
 | Sparkling Water | Drinks | €0.90 | 15 |
-| Protein Crunch Bar | Snacks | €1.80 | 10 |
-| Trail Mix | Snacks | €2.10 | 7 |
-| Dark Chocolate | Snacks | €1.50 | 13 |
-| Vanilla Cold Brew | Coffee | €2.80 | 9 |
+| Protein Crunch Bar | Snacks | €1.80 | 15 |
+| Trail Mix | Snacks | €2.10 | 15 |
+| Dark Chocolate | Snacks | €1.50 | 15 |
+| Vanilla Cold Brew | Coffee | €2.80 | 15 |
 
 The backend reads this resource from `GET http://catalog-mock:8001/catalog/products` inside Docker (container network), exposed on the host at port `8101`, or from `GET http://localhost:8101/catalog/products` when running locally. The React app fetches the Java API at `GET /api/v1/products`; this keeps the browser independent of the mock service's deployment address.
 
