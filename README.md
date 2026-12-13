@@ -11,59 +11,55 @@
 
 **VENDR is intentionally more than a product grid and a payment button.** It has a read-only upstream catalogue, local-only product management, a transactional Java vending engine, exact bounded change-making, coin escrow and refunds, a separate Angular operations console, health telemetry, API documentation, automated tests and a Docker Compose deployment.
 
----
-## 🌐 Public Cloud Deployment — Render
 
-VENDR is publicly deployed on Render as four independently hosted services. The applications can be accessed from desktop computers, laptops, tablets and mobile phones without running Docker locally.
+---
+
+## 🌐 Public Cloud Deployment — Live Demo
+
+VENDR is deployed on Render as four independently hosted services.
+
+**No local installation or Docker setup is required to access the live applications.**
 
 ### Public Application URLs
 
 | Application | Public URL | Purpose |
 |---|---|---|
-| React customer application | https://vendr-frontend.onrender.com/ | Browse products, manage local products, insert coins and purchase |
-| Angular operations console | https://vendr-admin.onrender.com/ | View machine telemetry, escrow and coin reserve |
-| Spring Boot API | https://vendr-backend-gr9j.onrender.com/ | REST API and transactional vending engine |
+| React customer application | https://vendr-frontend.onrender.com | Browse products, insert coins and purchase |
+| Angular operations console | https://vendr-admin.onrender.com | Machine telemetry, escrow and coin reserve |
+| Spring Boot API | https://vendr-backend-gr9j.onrender.com | REST API and transactional vending engine |
 | Swagger UI | https://vendr-backend-gr9j.onrender.com/swagger-ui.html | Interactive API documentation |
 | OpenAPI JSON | https://vendr-backend-gr9j.onrender.com/api-docs | Machine-readable API contract |
 | FastAPI mock catalogue | https://vendr-catalog.onrender.com/docs | External mock product resource |
 | FastAPI health | https://vendr-catalog.onrender.com/catalog/health | Mock service health |
 | FastAPI products | https://vendr-catalog.onrender.com/catalog/products | Initial product catalogue |
-| Spring Actuator health | https://vendr-backend-gr9j.onrender.com/actuator/health | Backend health and component status |
-| Prometheus metrics | https://vendr-backend-gr9j.onrender.com/actuator/prometheus | Backend metrics endpoint |
+| Spring Actuator health | https://vendr-backend-gr9j.onrender.com/actuator/health | Backend health status |
+| Prometheus metrics | https://vendr-backend-gr9j.onrender.com/actuator/prometheus | Backend monitoring metrics |
 
-### Cloud Architecture
+### How to Access the Live Demo
 
-The four applications are independently deployed from this GitHub repository:
+1. Open the React Customer Application to explore the vending machine.
+2. Use the Ops Console link to access the Angular administration dashboard.
+3. Open Swagger UI to explore and interact with the Spring Boot REST API.
+4. Open FastAPI documentation to inspect the external Python product catalogue.
 
-- **React:** Customer-facing vending interface.
-- **Angular:** Operations and monitoring dashboard.
-- **Java Spring Boot:** Transaction processing, coin validation, escrow, refunds and change calculation.
-- **Python FastAPI:** Read-only external product catalogue.
+The applications are publicly accessible over HTTPS from desktop computers, laptops, tablets and mobile devices.
 
-The React and Angular applications communicate with the Spring Boot backend. The backend retrieves its initial product catalogue from the Python service.
+### Hosting Information
 
-### Hosting and Availability
+The applications are hosted using Render Free web services.
 
-The cloud demonstration is hosted using Render Free web services.
+Free-tier services may spin down after inactivity and require time to wake up. The 750 monthly free instance-hours are shared across the workspace. Machine transaction state and coin reserve are maintained in memory and reset when the backend restarts.
 
-Important hosting considerations:
+These deployments are intended for demonstration and evaluation purposes.
 
-- Free services spin down after 15 minutes without incoming traffic.
-- The first request after inactivity may take approximately one minute while a service starts.
-- The 750 monthly free instance-hours are shared across free services in the Render workspace.
-- Machine transaction state, escrow and coin reserve are stored in memory and reset when the backend restarts.
-- Public URLs remain available independently of the developer's local computer, subject to hosting availability and free-tier limits.
-
-These services are intended for portfolio demonstration and evaluation rather than guaranteed production uptime.
-
-### Public Source Code
+### Source Code
 
 GitHub Repository:
-
 https://github.com/Jorko2000/vendr-smart-vending-machine
 
-
 ---
+
+
 
 ## 1. Quick start
 
